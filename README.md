@@ -43,6 +43,28 @@ FitBuddy data is device-local. Export backups regularly from Settings before cle
 
 Import is a complete restore of exported content. FitBuddy validates the file before replacing existing exercises, routines, and completed history. Restore is unavailable while a workout is active; finish or discard it first.
 
+## Importing exercise packs
+
+Exercise packs merge new exercises into the library without changing routines, settings, or workout history. FitBuddy validates all exercise names, descriptions, tracking modes, set defaults, and optional PNG icons before importing. For a matching exercise name, FitBuddy preserves the existing exercise ID, user-adjusted workout defaults, and performance data while refreshing its image. Reimporting an updated pack is therefore safe.
+
+The included set and repetition or duration values are editable starting templates for generally healthy adults, not individualized training advice. Adjust them for ability, equipment, goals, and guidance from a qualified professional.
+
+To install the included common gym pack:
+
+1. Open **Settings**.
+2. Under **Your data**, choose **Import exercises**.
+3. Choose **Add or refresh 36 common exercises**.
+
+To merge a downloaded or custom pack, use **Settings → Import exercises**, select its `.json` file, review the exercise count, and choose **Add exercises**. The included portable file is `public/exercise-packs/common-gym-exercises.json`.
+
+Exercise-pack files use `format: "fitbuddy-exercise-pack"`, `schemaVersion: 1`, a pack `name`, and an `exercises` array. Each exercise supplies `name`, `description`, `trackingMode` (`reps` or `duration`), sequential `defaultSets`, and an optional PNG data URL. Packs can contain up to 250 exercises and each embedded icon must be under 2 MB.
+
+The editable source for the included pack is `exercise-packs/common-gym-exercises.source.json`, the approved full-resolution illustrations are in `exercise-packs/images`, and generated 320 px import images are written to `exercise-packs/generated-icons`. Earlier style comparisons remain in `exercise-packs/proposed-replacements`. After changing the source or an illustration, regenerate the portable JSON file with:
+
+```powershell
+.\scripts\generate-exercise-pack.ps1
+```
+
 ## Product documents
 
 - `requirements.md` — source requirements

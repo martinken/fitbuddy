@@ -2,6 +2,7 @@ import { createId } from '../domain/ids.js';
 import { DEFAULT_SETTINGS } from '../domain/constants.js';
 import { validateExercise, validateRoutine, validateSettings } from '../domain/validation.js';
 import { aggregateProgress } from '../domain/progress.js';
+import { validateExercisePack } from '../domain/exercise-packs.js';
 
 const now = () => new Date().toISOString();
 const positions = (items) => items.map((item, position) => ({ ...item, position }));
@@ -136,6 +137,27 @@ export function createRepositories(database) {
     async save(value) { if (!validateSettings(value)) throw new Error('Invalid settings.'); const record = { ...value,id:'app',updatedAt:now() }; await database.settings.put(record); return record; }
   };
 
+  const exercisePacks = {
+    validate: validateExercisePack,
+    async merge(input, { updateExistingImages=true } = {}) {
+      const pack = validateExercisePack(input);
+      const existing = new Map((await database.exercises.toArray()).map((exercise) => [exercise.normalizedName,exercise]));
+      const timestamp = now();
+      const records = pack.exercises
+        .filter((exercise) => !existing.has(exercise.normalizedName))
+        .map((exercise) => ({ ...exercise,id:createId(),createdAt:timestamp,updatedAt:timestamp,lastPerformanceAt:null }));
+      const updates = updateExistingImages
+        ? pack.exercises.flatMap((exercise) => {
+            const current=existing.get(exercise.normalizedName);
+            return current && exercise.imageDataUrl && exercise.imageDataUrl !== current.imageDataUrl ? [{ ...current,imageDataUrl:exercise.imageDataUrl,updatedAt:timestamp }] : [];
+          })
+        : [];
+      if (records.length) await database.exercises.bulkAdd(records);
+      if (updates.length) await database.exercises.bulkPut(updates);
+      return { packName:pack.name,added:records.length,updated:updates.length,skipped:pack.exercises.length-records.length-updates.length,total:pack.exercises.length };
+    }
+  };
+
   const backup = {
     async read() {
       const [exerciseRecords,routineRecords,routineItems,completedWorkouts] = await Promise.all([database.exercises.toArray(),database.routines.toArray(),database.routineItems.toArray(),database.workouts.where('status').equals('completed').toArray()]);
@@ -173,5 +195,5 @@ export function createRepositories(database) {
       });
     }
   };
-  return { exercises,routines,workouts,settings,backup };
+  return { exercises,routines,workouts,settings,exercisePacks,backup };
 }

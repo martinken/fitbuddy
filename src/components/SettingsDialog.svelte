@@ -7,6 +7,7 @@
   export let open = false;
   export let onExport = () => {};
   export let onImport = () => {};
+  export let onImportExercises = () => {};
   export let pwaState = {};
   export let onInstall = () => {};
   export let onCheckForUpdate = () => {};
@@ -60,7 +61,7 @@
     <section class="settings-panel">
       <h3>Your data</h3>
       <p>Backups include exercises, routines, and completed workout history. Settings and an active workout stay on this device.</p>
-      <div class="row"><button type="button" on:click={() => { close(); onExport(); }}>Export backup</button><button type="button" on:click={() => { close(); onImport(); }}>Import backup</button></div>
+      <div class="row"><button type="button" on:click={() => { close(); onExport(); }}>Export backup</button><button type="button" on:click={() => { close(); onImport(); }}>Import backup</button><button type="button" on:click={() => { close(); onImportExercises(); }}>Import exercises</button></div>
     </section>
 
     <section class="settings-panel">

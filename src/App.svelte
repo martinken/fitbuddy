@@ -106,7 +106,7 @@
     {:else}<NotFoundView/>{/if}
   {/key}
 
-  <SettingsDialog bind:open={settingsOpen} onExport={() => openData('export')} onImport={() => openData('import')} pwaState={$pwaService} onInstall={installApp} onCheckForUpdate={checkForUpdates} onApplyUpdate={updateApp}/>
+  <SettingsDialog bind:open={settingsOpen} onExport={() => openData('export')} onImport={() => openData('import')} onImportExercises={() => openData('exercise-pack')} pwaState={$pwaService} onInstall={installApp} onCheckForUpdate={checkForUpdates} onApplyUpdate={updateApp}/>
   <DataDialog bind:open={dataOpen} mode={dataMode}/>
   <PwaInstallDialog bind:open={installInstructionsOpen} platform={installInstructionPlatform}/>
 
