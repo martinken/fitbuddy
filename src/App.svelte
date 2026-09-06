@@ -88,7 +88,7 @@
 </script>
 
 {#if !initialized}
-  <main class="loading"><span class="logo">B</span><div><p class="eyebrow">FitBuddy</p><h1>Loading your training…</h1></div></main>
+  <main class="loading"><span class="logo" aria-hidden="true">F<sub>b</sub></span><div><p class="eyebrow">FitBuddy</p><h1>Loading your training…</h1></div></main>
 {:else if fatalError}
   <main class="loading"><section class="panel error-card"><p class="eyebrow">Storage unavailable</p><h1>FitBuddy could not open its database.</h1><p>{fatalError}</p><button on:click={() => location.reload()}>Try again</button></section></main>
 {:else}
@@ -118,7 +118,7 @@
 {/if}
 
 <style>
-  .loading{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:1rem;padding:2rem}.loading h1,.loading p{margin:0}.logo{width:72px;height:72px;display:grid;place-items:center;border:2px solid var(--accent);border-radius:22px;color:var(--accent);font-size:2.5rem;font-weight:950}.error-card{max-width:36rem;padding:1.5rem}.error-card p:not(.eyebrow){color:var(--muted)}
+  .loading{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:1rem;padding:2rem}.loading h1,.loading p{margin:0}.logo{width:72px;height:72px;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent);border-radius:22px;color:var(--accent);font-size:2.5rem;line-height:1;font-weight:950}.logo sub{position:relative;bottom:-.2em;margin-left:-.05em;font-size:.55em;line-height:0}.error-card{max-width:36rem;padding:1.5rem}.error-card p:not(.eyebrow){color:var(--muted)}
   .pwa-prompt{position:fixed;z-index:70;right:1rem;bottom:1rem;display:flex;align-items:center;gap:.6rem;border:1px solid var(--accent);border-radius:16px;background:var(--panel);padding:.7rem;box-shadow:var(--shadow)}
   @media(max-width:720px){.pwa-prompt{left:1rem;right:1rem;bottom:calc(5.25rem + env(safe-area-inset-bottom));flex-wrap:wrap}.pwa-prompt span{flex:1 0 100%}}
 </style>

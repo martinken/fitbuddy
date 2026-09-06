@@ -33,7 +33,7 @@ export default defineConfig({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
-      workbox: { navigateFallback: 'index.html', globPatterns: ['**/*.{js,css,html,json,svg,png,woff2}'], maximumFileSizeToCacheInBytes:8*1024*1024 }
+      workbox: { navigateFallback: 'index.html', globPatterns: ['**/*.{js,css,html,json,svg,png,woff2}'], maximumFileSizeToCacheInBytes:10*1024*1024 }
     })
   ],
   build: { rollupOptions: { input: { app:'index.html', 'db-harness':'db-harness.html' } } },

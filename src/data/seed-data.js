@@ -25,7 +25,14 @@ async function imageToDataUrl(url) {
   return new Promise((resolve,reject) => { const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('The bundled exercise image could not be read.'));reader.readAsDataURL(blob); });
 }
 
+async function migrateRenamedExercises(database) {
+  const legacy = await database.exercises.where('normalizedName').equals(normalizeName('Rear Delt / Pec Fly')).first();
+  if (!legacy) return;
+  await database.exercises.update(legacy.id, { name:'Pec Fly', normalizedName:normalizeName('Pec Fly'), updatedAt:new Date().toISOString() });
+}
+
 export async function ensureBundledExercises(database, repositories) {
+  await migrateRenamedExercises(database);
   for (const seed of BUNDLED_EXERCISES) {
     if (await database.seeds.get(seed.key)) continue;
     const existing = await database.exercises.where('normalizedName').equals(normalizeName(seed.name)).first();

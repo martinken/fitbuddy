@@ -7,8 +7,13 @@ export const BUNDLED_EXERCISES = Object.freeze([
     trackingMode:'reps', defaultSets:threeSets()
   },
   {
-    key:'img-6246-rear-delt-pec-fly-v1', imageKey:'rear-delt-pec-fly', name:'Rear Delt / Pec Fly',
-    description:'Selectorized dual-purpose machine. Adjust the seat so the handles align with your shoulders. For rear delts, face the pad and sweep your arms back. For pec fly, sit against the pad and bring the handles together. Keep your chest supported and move with control.',
+    key:'img-6246-rear-delt-pec-fly-v1', imageKey:'rear-delt-pec-fly', name:'Pec Fly',
+    description:'Adjust the seat so the handles align with your mid-chest. Sit against the pad, bring the handles together in front of you, and squeeze your chest without letting your shoulders roll forward. Return under control.',
+    trackingMode:'reps', defaultSets:threeSets()
+  },
+  {
+    key:'img-6246-rear-delt-fly-v1', imageKey:'rear-delt-pec-fly', name:'Rear Delt Fly',
+    description:'Adjust the seat so the handles align with your shoulders. Face the pad, keep a slight bend in your elbows, and sweep your arms back until you feel your rear shoulders contract. Return under control without shrugging.',
     trackingMode:'reps', defaultSets:threeSets()
   },
   {

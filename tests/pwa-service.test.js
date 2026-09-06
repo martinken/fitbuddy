@@ -16,18 +16,19 @@ test('install instructions recognize iPhone, iPad, and touch-capable iPad deskto
 });
 
 test('manual update checks bypass the HTTP cache and surface a waiting update', async () => {
-  let registrationOptions, fetchOptions, updateCalls=0;
-  const registration={ installing:null,waiting:null,async update(){updateCalls+=1;} };
+  let registrationOptions, fetchedUrl, fetchOptions, updateCalls=0;
+  const registration={ active:{ scriptURL:'https://fitbuddy.test/sw.js' }, installing:null,waiting:null,async update(){updateCalls+=1;} };
   const eventTarget={ addEventListener(){},removeEventListener(){} };
   const service=createPwaService({
     registerSW(options){registrationOptions=options;return async()=>{};},
     windowTarget:{...eventTarget,matchMedia:()=>({matches:false})},
     documentTarget:{...eventTarget,visibilityState:'visible'}, navigatorTarget:{onLine:true},
-    fetcher:async(_url,options)=>{fetchOptions=options;return{ok:true};},
+    fetcher:async(url,options)=>{fetchedUrl=url;fetchOptions=options;return{ok:true};},
     now:(()=>{let value=1000;return()=>++value;})()
   });
-  service.start(); registrationOptions.onRegisteredSW('/sw.js',registration);
+  service.start(); registrationOptions.onRegisteredSW('/routines/abc/sw.js',registration);
   assert.equal(await service.checkForUpdate({force:true}),'current');
+  assert.equal(fetchedUrl,'https://fitbuddy.test/sw.js');
   assert.equal(updateCalls,1); assert.equal(fetchOptions.cache,'no-store');
   registration.waiting={}; registrationOptions.onNeedRefresh();
   assert.equal(get(service).updateAvailable,true); assert.equal(get(service).updateStatus,'ready');

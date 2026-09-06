@@ -53,7 +53,7 @@ To install the included common gym pack:
 
 1. Open **Settings**.
 2. Under **Your data**, choose **Import exercises**.
-3. Choose **Add or refresh 36 common exercises**.
+3. Choose **Add or refresh 55 common exercises**.
 
 To merge a downloaded or custom pack, use **Settings → Import exercises**, select its `.json` file, review the exercise count, and choose **Add exercises**. The included portable file is `public/exercise-packs/common-gym-exercises.json`.
 
