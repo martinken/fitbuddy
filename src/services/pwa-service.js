@@ -2,6 +2,7 @@ import { writable } from 'svelte/store';
 
 const HOUR = 60 * 60 * 1000;
 const MINUTE = 60 * 1000;
+const UPDATE_CHECK_TIMEOUT_MS = 15 * 1000;
 
 export function isStandaloneApp(windowTarget = globalThis.window, navigatorTarget = globalThis.navigator) {
   return Boolean(windowTarget?.matchMedia?.('(display-mode: standalone)').matches || navigatorTarget?.standalone);
@@ -23,7 +24,8 @@ export function createPwaService({
   fetcher = globalThis.fetch,
   now = () => Date.now(),
   checkIntervalMs = HOUR,
-  minimumCheckGapMs = MINUTE
+  minimumCheckGapMs = MINUTE,
+  updateCheckTimeoutMs = UPDATE_CHECK_TIMEOUT_MS
 } = {}) {
   const initialState = {
     installed: isStandaloneApp(windowTarget, navigatorTarget),
@@ -48,6 +50,16 @@ export function createPwaService({
     currentState = { ...value, ...patch };
     return currentState;
   });
+
+  function withTimeout(promise, message) {
+    const setTimer = windowTarget?.setTimeout?.bind(windowTarget) ?? globalThis.setTimeout;
+    const clearTimer = windowTarget?.clearTimeout?.bind(windowTarget) ?? globalThis.clearTimeout;
+    let timeoutId;
+    const timeout = new Promise((resolve, reject) => {
+      timeoutId = setTimer(() => reject(new Error(message)), updateCheckTimeoutMs);
+    });
+    return Promise.race([Promise.resolve(promise), timeout]).finally(() => clearTimer(timeoutId));
+  }
 
   function markInstalled() {
     deferredInstallPrompt = null;
@@ -95,12 +107,12 @@ export function createPwaService({
 
     try {
       const worker = registration?.active ?? registration?.waiting ?? registration?.installing;
-      const response = await fetcher(worker?.scriptURL ?? serviceWorkerUrl, {
+      const response = await withTimeout(fetcher(worker?.scriptURL ?? serviceWorkerUrl, {
         cache: 'no-store',
         headers: { cache: 'no-store', 'cache-control': 'no-cache' }
-      });
+      }), 'The update check timed out.');
       if (!response?.ok) throw new Error(`Update check returned ${response?.status ?? 'no response'}.`);
-      await registration.update();
+      await withTimeout(registration.update(), 'The service-worker update timed out.');
       await waitForInstallation(registration.installing);
       const updateReady = Boolean(registration.waiting || currentState.updateAvailable);
       setState({ updateAvailable:updateReady, updateStatus:updateReady ? 'ready' : 'current', lastCheckedAt:now(), error:null });
@@ -111,8 +123,18 @@ export function createPwaService({
     }
   }
 
-  function checkForUpdate(options) {
-    if (!checkingPromise) checkingPromise = performUpdateCheck(options).finally(() => (checkingPromise = null));
+  function checkForUpdate(options = {}) {
+    if (checkingPromise) {
+      if (options.silent) return checkingPromise;
+      setState({ updateStatus: 'checking', error: null });
+      return checkingPromise.then((result) => {
+        if (result === 'error') setState({ updateStatus: 'error' });
+        else if (result === 'offline') setState({ updateStatus: 'offline' });
+        else if (result === 'unavailable') setState({ updateStatus: 'unavailable' });
+        return result;
+      });
+    }
+    checkingPromise = performUpdateCheck(options).finally(() => (checkingPromise = null));
     return checkingPromise;
   }
 

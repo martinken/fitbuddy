@@ -54,7 +54,7 @@ Create `package.json` with FitProf-compatible versions:
 
 Configure Vite with:
 
-- relative base path for portable hosting;
+- origin-root base path for History API routing;
 - app version injected from `package.json`;
 - optional ignored mkcert files under `certs/`, basic SSL fallback;
 - `server: { host: true, https, port: 5193 }`;

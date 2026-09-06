@@ -14,9 +14,12 @@
 
   onMount(async () => {
     if (!routineId) return;
-    const value=await repositories.routines.get(routineId);
-    if (!value) { toast.show('Routine not found.','error'); router.navigate('/routines'); return; }
-    form={...value,items:value.items}; loading=false;
+    try {
+      const value=await repositories.routines.get(routineId);
+      if (!value) { toast.show('Routine not found.','error'); router.navigate('/routines'); return; }
+      form={...value,items:value.items};
+    } catch (error) { toast.show(error.message,'error'); router.navigate('/routines'); }
+    finally { loading=false; }
   });
 
   function add(exercise) { form={...form,items:[...form.items,{id:crypto.randomUUID(),exerciseId:exercise.id,exercise}]}; }
@@ -29,15 +32,17 @@
   function remove(index) { form={...form,items:form.items.filter((_,itemIndex)=>itemIndex!==index)}; }
 
   async function save() {
-    const result=await repositories.routines.save(form,form.items.map((item)=>item.exerciseId));
-    if (!result.valid) { errors=result.errors; return; }
-    toast.show('Routine saved.'); router.navigate(`/routines/${result.value.id}`,{replace:true});
+    try {
+      const result=await repositories.routines.save(form,form.items.map((item)=>item.exerciseId));
+      if (!result.valid) { errors=result.errors; return; }
+      toast.show('Routine saved.'); router.navigate(`/routines/${encodeURIComponent(result.value.id)}`,{replace:true});
+    } catch (error) { toast.show(error.message,'error'); }
   }
 
   async function start() {
-    const saved=await repositories.routines.save(form,form.items.map((item)=>item.exerciseId));
-    if (!saved.valid) { errors=saved.errors; return; }
     try {
+      const saved=await repositories.routines.save(form,form.items.map((item)=>item.exerciseId));
+      if (!saved.valid) { errors=saved.errors; return; }
       if ($activeWorkout) { router.navigate('/workout/active'); return; }
       const workout=await repositories.workouts.start(saved.value.id);
       activeWorkout.set(workout); router.navigate('/workout/active');
@@ -46,8 +51,8 @@
 
   async function destroy() {
     if (!confirm(`Delete ${form.name || 'this routine'}?`)) return;
-    await repositories.routines.remove(routineId);
-    toast.show('Routine deleted.'); router.navigate('/routines');
+    try { await repositories.routines.remove(routineId);toast.show('Routine deleted.');router.navigate('/routines'); }
+    catch (error) { toast.show(error.message,'error'); }
   }
 </script>
 

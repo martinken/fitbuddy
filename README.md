@@ -19,7 +19,7 @@ New-Item -ItemType Directory -Force certs
 mkcert -cert-file certs/fitbuddy-cert.pem -key-file certs/fitbuddy-key.pem localhost 127.0.0.1 ::1 <computer-name> <lan-ip>
 ```
 
-Never commit certificate keys. Production hosting must use a normally trusted HTTPS certificate.
+Never commit certificate keys. Production hosting must use a normally trusted HTTPS certificate and serve FitBuddy from the origin root, with unknown routes falling back to `index.html`.
 
 ## Install and update the app
 

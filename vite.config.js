@@ -13,7 +13,8 @@ const hasCertificate = fs.existsSync(certificatePath) && fs.existsSync(keyPath);
 const https = hasCertificate ? { cert: fs.readFileSync(certificatePath), key: fs.readFileSync(keyPath) } : true;
 
 export default defineConfig({
-  base: './',
+  // FitBuddy uses history routes and is hosted at the origin root.
+  base: '/',
   define: { 'import.meta.env.APP_VERSION': JSON.stringify(packageJson.version) },
   plugins: [
     ...(hasCertificate ? [] : [basicSsl()]),

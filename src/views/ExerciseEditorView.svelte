@@ -3,7 +3,7 @@
   import { APP_CONTEXT } from '../app/context.js';
   import AppShell from '../components/AppShell.svelte';
   import { resizePng } from '../services/image-service.js';
-  import { fromKilograms, toKilograms } from '../domain/units.js';
+  import { formatWeightInput, toKilograms } from '../domain/units.js';
   import { formatDuration, parseDuration } from '../domain/validation.js';
 
   export let exerciseId = null;
@@ -31,17 +31,19 @@
 
   onMount(async () => {
     if (!exerciseId) return;
-    const value = await repositories.exercises.get(exerciseId);
-    if (!value) { router.navigate('/exercises'); return; }
-    form = {
-      ...value,
-      defaultSets: value.defaultSets.map((set) => ({
-        ...set,
-        weightInput: fromKilograms(set.weightKg, $settingsStore.weightUnit),
-        durationInput: formatDuration(set.durationSeconds)
-      }))
-    };
-    loading = false;
+    try {
+      const value = await repositories.exercises.get(exerciseId);
+      if (!value) { router.navigate('/exercises'); return; }
+      form = {
+        ...value,
+        defaultSets: value.defaultSets.map((set) => ({
+          ...set,
+          weightInput: formatWeightInput(set.weightKg, $settingsStore.weightUnit),
+          durationInput: formatDuration(set.durationSeconds)
+        }))
+      };
+    } catch (error) { toast.show(error.message,'error'); router.navigate('/exercises'); }
+    finally { loading = false; }
   });
 
   function addSet() {
@@ -70,22 +72,25 @@
       reps: form.trackingMode === 'reps' ? Number(set.reps) : null,
       durationSeconds: form.trackingMode === 'duration' ? parseDuration(set.durationInput) : null
     }));
-    const result = await repositories.exercises.save({ ...form, defaultSets });
-    if (!result.valid) { errors = result.errors; return; }
-    toast.show('Exercise saved.');
-    router.navigate(`/exercises/${result.value.id}`, { replace: true });
+    try {
+      const result = await repositories.exercises.save({ ...form, defaultSets });
+      if (!result.valid) { errors = result.errors; return; }
+      toast.show('Exercise saved.');
+      router.navigate(`/exercises/${encodeURIComponent(result.value.id)}`, { replace: true });
+    } catch (error) { toast.show(error.message,'error'); }
   }
 
   async function destroy() {
     if (!confirm(`Delete ${form.name}?`)) return;
-    const result = await repositories.exercises.remove(exerciseId);
-    if (!result.ok) {
-      const routineNames = result.usage.routines.map((item) => item.name).join(', ');
-      toast.show(`Cannot delete: used by ${routineNames || `${result.usage.workoutCount} saved workout(s)`}.`, 'error');
-      return;
-    }
-    toast.show('Exercise deleted.');
-    router.navigate('/exercises');
+    try {
+      const result = await repositories.exercises.remove(exerciseId);
+      if (!result.ok) {
+        const routineNames = result.usage.routines.map((item) => item.name).join(', ');
+        toast.show(`Cannot delete: used by ${routineNames || `${result.usage.workoutCount} saved workout(s)`}.`, 'error');
+        return;
+      }
+      toast.show('Exercise deleted.');router.navigate('/exercises');
+    } catch (error) { toast.show(error.message,'error'); }
   }
 </script>
 
@@ -159,7 +164,7 @@
       <div class="footer-actions">
         {#if exerciseId}
           <button class="danger" on:click={destroy}>Delete</button>
-          <a use:router.link class="button" href={`/exercises/${exerciseId}/progress`}>Progress</a>
+          <a use:router.link class="button" href={`/exercises/${encodeURIComponent(exerciseId)}/progress`}>Progress</a>
         {/if}
         <span></span>
         <button class="primary" on:click={save}>Save exercise</button>

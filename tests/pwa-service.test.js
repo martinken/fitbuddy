@@ -34,3 +34,20 @@ test('manual update checks bypass the HTTP cache and surface a waiting update', 
   assert.equal(get(service).updateAvailable,true); assert.equal(get(service).updateStatus,'ready');
   service.stop();
 });
+
+test('manual update checks time out when the service-worker update stalls', async () => {
+  let registrationOptions;
+  const registration={ active:{ scriptURL:'https://fitbuddy.test/sw.js' }, installing:null,waiting:null,async update(){ return new Promise(() => {}); } };
+  const eventTarget={ addEventListener(){},removeEventListener(){},setTimeout,clearTimeout };
+  const service=createPwaService({
+    registerSW(options){registrationOptions=options;return async()=>{};},
+    windowTarget:{...eventTarget,matchMedia:()=>({matches:false})},
+    documentTarget:{...eventTarget,visibilityState:'visible'}, navigatorTarget:{onLine:true},
+    fetcher:async()=>({ok:true}), updateCheckTimeoutMs:20
+  });
+  service.start(); registrationOptions.onRegisteredSW('/sw.js',registration);
+  const result=await service.checkForUpdate({force:true});
+  assert.equal(result,'error');
+  assert.equal(get(service).updateStatus,'error');
+  service.stop();
+});

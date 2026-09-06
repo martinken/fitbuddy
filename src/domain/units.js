@@ -9,6 +9,10 @@ export function fromKilograms(value, unit = 'kg') {
   if (value == null) return '';
   return unit === 'lb' ? value / KG_PER_LB : value;
 }
+export function formatWeightInput(value, unit = 'kg') {
+  const displayed = fromKilograms(value, unit);
+  return displayed === '' ? '' : Number(displayed.toFixed(2));
+}
 export function formatWeight(value, unit = 'kg') {
   if (value == null) return 'No weight set';
   const displayed = fromKilograms(value, unit);

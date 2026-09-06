@@ -7,6 +7,7 @@ import seatedRowImageUrl from '../assets/seated-row.png';
 import seatedDipImageUrl from '../assets/seated-dip.png';
 import { normalizeName } from '../domain/names.js';
 import { BUNDLED_EXERCISES } from './bundled-exercises.js';
+import { migrateRenamedExercises } from './migrations.js';
 
 const imageUrls = Object.freeze({
   'dumbbell-curl':dumbbellCurlImageUrl,
@@ -23,12 +24,6 @@ async function imageToDataUrl(url) {
   if (!response.ok) throw new Error('The bundled exercise image could not be loaded.');
   const blob = await response.blob();
   return new Promise((resolve,reject) => { const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('The bundled exercise image could not be read.'));reader.readAsDataURL(blob); });
-}
-
-async function migrateRenamedExercises(database) {
-  const legacy = await database.exercises.where('normalizedName').equals(normalizeName('Rear Delt / Pec Fly')).first();
-  if (!legacy) return;
-  await database.exercises.update(legacy.id, { name:'Pec Fly', normalizedName:normalizeName('Pec Fly'), updatedAt:new Date().toISOString() });
 }
 
 export async function ensureBundledExercises(database, repositories) {

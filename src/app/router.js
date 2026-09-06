@@ -7,7 +7,12 @@ const routes = [
 ];
 export function matchRoute(pathname) {
   if (!pathname || pathname === '/') return { name:'routine-list',pathname:'/routines',params:{} };
-  for (const [name,pattern,keys=[]] of routes) { const match = pathname.match(pattern); if (match) return { name,pathname,params:Object.fromEntries(keys.map((key,index) => [key,decodeURIComponent(match[index+1])])) }; }
+  for (const [name,pattern,keys=[]] of routes) {
+    const match = pathname.match(pattern);
+    if (!match) continue;
+    try { return { name,pathname,params:Object.fromEntries(keys.map((key,index) => [key,decodeURIComponent(match[index+1])])) }; }
+    catch { return { name:'not-found',pathname,params:{} }; }
+  }
   return { name:'not-found',pathname,params:{} };
 }
 export function createRouter() {

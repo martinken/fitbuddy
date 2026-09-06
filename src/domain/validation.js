@@ -32,8 +32,8 @@ export function validateSettings(input) {
 export function parseDuration(value) {
   const text = String(value ?? '').trim();
   if (/^\d+$/.test(text)) return Number(text) * 60;
-  const parts = text.split(':').map(Number);
-  if (parts.length === 2 && parts.every(Number.isFinite) && parts[1] < 60) return parts[0] * 60 + parts[1];
+  const match = text.match(/^(\d+):(\d{1,2})$/);
+  if (match && Number(match[2]) < 60) return Number(match[1]) * 60 + Number(match[2]);
   return NaN;
 }
 export function formatDuration(seconds = 0) {

@@ -10,7 +10,7 @@ function New-FitBuddyIcon([int]$Size,[string]$Path) {
   $mainFont = New-Object System.Drawing.Font('Arial',[float](250*$scale),[System.Drawing.FontStyle]::Bold,[System.Drawing.GraphicsUnit]::Pixel)
   $subFont = New-Object System.Drawing.Font('Arial',[float](125*$scale),[System.Drawing.FontStyle]::Bold,[System.Drawing.GraphicsUnit]::Pixel)
   $graphics.DrawString('F',$mainFont,$accent,[float](102*$scale),[float](70*$scale))
-  $graphics.DrawString('b',$subFont,$accent,[float](312*$scale),[float](275*$scale))
+  $graphics.DrawString('b',$subFont,$accent,[float](312*$scale),[float](190*$scale))
   $bitmap.Save($Path,[System.Drawing.Imaging.ImageFormat]::Png)
   $mainFont.Dispose(); $subFont.Dispose(); $accent.Dispose(); $graphics.Dispose(); $bitmap.Dispose()
 }

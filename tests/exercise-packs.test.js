@@ -25,7 +25,7 @@ test('exercise pack validation rejects duplicate names', () => {
 test('exercise pack merge adds new exercises and refreshes existing images', async () => {
   const added = [],updated = [];
   const existing = { id:'existing-plank',name:'Plank',normalizedName:'plank',description:'Custom notes',trackingMode:'duration',defaultSets:[{ position:0,weightKg:null,reps:null,durationSeconds:75 }],imageDataUrl:null,createdAt:'2025-01-01T00:00:00.000Z',updatedAt:'2025-01-01T00:00:00.000Z',lastPerformanceAt:'2025-02-01T00:00:00.000Z' };
-  const database = { exercises:{ toArray:async () => [existing],bulkAdd:async (records) => added.push(...records),bulkPut:async (records) => updated.push(...records) } };
+  const database = { transaction:async (...args) => args.at(-1)(),exercises:{ toArray:async () => [existing],bulkAdd:async (records) => added.push(...records),bulkPut:async (records) => updated.push(...records) } };
   const repositories = createRepositories(database);
   const base = (name,imageDataUrl=null) => ({ name,description:'Safe setup and controlled movement.',trackingMode:'reps',defaultSets:[{ position:0,weightKg:null,reps:10,durationSeconds:null }],imageDataUrl });
   const result = await repositories.exercisePacks.merge({ format:'fitbuddy-exercise-pack',schemaVersion:1,name:'Test pack',exercises:[base('Plank','data:image/png;base64,iVBORw0KGgo='),base('Goblet Squat')] });
