@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1117">
+    <title>Local Apps · KENS25PC</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d1117;
+        --panel: rgba(22, 29, 39, .88);
+        --panel-strong: #182230;
+        --line: rgba(157, 178, 202, .18);
+        --text: #f3f7fb;
+        --muted: #9eafc2;
+        --fitbuddy: #9bd36a;
+        --fitprof: #efb36b;
+        --khord: #af9cff;
+        --akshun: #d9ec6c;
+        --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(126, 176, 255, .16), transparent 32rem),
+          radial-gradient(circle at 90% 10%, rgba(175, 156, 255, .12), transparent 30rem),
+          var(--bg);
+        color: var(--text);
+        font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .shell { width: min(100% - 2rem, 1080px); margin: 0 auto; padding: 3rem 0 2rem; }
+      header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.25rem; }
+      .eyebrow { margin: 0 0 .55rem; color: #8da5bd; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      h1 { max-width: 12ch; margin: 0; font-size: clamp(2.6rem, 7vw, 5.3rem); letter-spacing: -.075em; line-height: .92; }
+      .intro { max-width: 31rem; margin: .9rem 0 0; color: var(--muted); font-size: 1.04rem; }
+      .host { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: .55rem .8rem; color: var(--muted); font-size: .78rem; font-weight: 700; }
+      .host strong { color: var(--text); }
+
+      .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .card { position: relative; display: flex; min-height: 285px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, var(--panel), rgba(15, 20, 28, .92)); box-shadow: var(--shadow); }
+      .card::before { position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); content: ""; }
+      .card-body { display: flex; flex: 1; flex-direction: column; padding: 1.45rem; }
+      .mark { display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; gap: .02em; margin-bottom: 1.3rem; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 17px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-size: 1.35rem; line-height: 1; font-weight: 950; }
+      .mark-letter { font-size: .55em; line-height: 1; margin-left: -.04em; }
+      h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.04em; }
+      .card p { margin: .55rem 0 1.35rem; color: var(--muted); }
+      .card-footer { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; }
+      .port { color: #8497ab; font: .8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      a.button { display: inline-flex; align-items: center; gap: .45rem; border-radius: 12px; background: var(--accent); color: #10151a; padding: .72rem .9rem; font-weight: 900; text-decoration: none; }
+      a.button:hover { filter: brightness(1.08); }
+      .footer { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.35rem; color: #74879b; font-size: .82rem; }
+
+      @media (max-width: 760px) {
+        .shell { padding-top: 2rem; }
+        header { display: block; }
+        .host { display: inline-block; margin-top: 1.25rem; }
+        .apps { grid-template-columns: 1fr; }
+        .card { min-height: 240px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Private network · local apps</p>
+          <h1>Everything in one place.</h1>
+          <p class="intro">Choose an app below. These links open the always-on production builds served by Caddy on this computer.</p>
+        </div>
+        <div class="host">Serving from <strong id="host">this computer</strong></div>
+      </header>
+
+      <section class="apps" aria-label="Local applications">
+        <article class="card" style="--accent: var(--fitbuddy)">
+          <div class="card-body">
+            <div class="mark" aria-hidden="true">F<span class="mark-letter">b</span></div>
+            <h2>FitBuddy</h2>
+            <p>Offline strength training, routines, workout tracking, and progress.</p>
+            <div class="card-footer"><span class="port">HTTPS · 5193</span><a class="button" data-port="5193" href="https://172.26.112.11:5193">Open app <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent: var(--fitprof)">
+          <div class="card-body">
+            <div class="mark" aria-hidden="true">F<span class="mark-letter">p</span></div>
+            <h2>FitProf</h2>
+            <p>Routine planning and guided exercise coaching for instructors and athletes.</p>
+            <div class="card-footer"><span class="port">HTTPS · 5183</span><a class="button" data-port="5183" href="https://172.26.112.11:5183">Open app <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent: var(--khord)">
+          <div class="card-body">
+            <div class="mark" aria-hidden="true">K</div>
+            <h2>Khord</h2>
+            <p>ChordPro song library, setlists, visual metronome, and auto-scroll.</p>
+            <div class="card-footer"><span class="port">HTTPS · 5203</span><a class="button" data-port="5203" href="https://172.26.112.11:5203">Open app <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+
+        <article class="card" style="--accent: var(--akshun)">
+          <div class="card-body">
+            <div class="mark" aria-hidden="true">A</div>
+            <h2>Akshun</h2>
+            <p>Explore your personal riding and running routes on a map.</p>
+            <div class="card-footer"><span class="port">HTTPS · 5213</span><a class="button" data-port="5213" href="https://172.26.112.11:5213">Open app <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+
+      <div class="footer"><span>Built for this local network.</span><span>PWAs remain available offline after installation.</span></div>
+    </main>
+    <script>
+      const host = window.location.hostname;
+      document.querySelector('#host').textContent = host;
+      document.querySelectorAll('[data-port]').forEach((link) => {
+        link.href = `${window.location.protocol}//${host}:${link.dataset.port}`;
+      });
+    </script>
+  </body>
+</html>

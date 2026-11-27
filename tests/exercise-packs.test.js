@@ -7,10 +7,10 @@ import { createRepositories } from '../src/data/repositories.js';
 
 const packPath = new URL('../public/exercise-packs/common-gym-exercises.json', import.meta.url);
 
-test('common exercise pack contains 55 valid exercises with PNG icons', async () => {
+test('common exercise pack contains 56 valid exercises with PNG icons', async () => {
   const pack = validateExercisePack(JSON.parse(await readFile(packPath, 'utf8')));
   const bundledNames = new Set(BUNDLED_EXERCISES.map((exercise) => exercise.name.toLocaleLowerCase('en-US')));
-  assert.equal(pack.exercises.length, 55);
+  assert.equal(pack.exercises.length, 56);
   assert.equal(pack.exercises.filter((exercise) => bundledNames.has(exercise.normalizedName)).length, BUNDLED_EXERCISES.length);
   assert.equal(pack.exercises.every((exercise) => exercise.description.length > 60), true);
   assert.equal(pack.exercises.every((exercise) => exercise.imageDataUrl.startsWith('data:image/png;base64,iVBOR')), true);

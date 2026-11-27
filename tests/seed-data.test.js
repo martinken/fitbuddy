@@ -9,9 +9,9 @@ test('bundled pec fly and rear delt fly exercises share the image and have valid
   assert.equal(rearDeltFly.imageKey,exercise.imageKey);
   assert.equal(exercise.trackingMode,'reps');
   assert.deepEqual(exercise.defaultSets.map((set)=>set.reps),[10,10,10]);
-  assert.equal(BUNDLED_EXERCISES.length,8);
+  assert.equal(BUNDLED_EXERCISES.length,9);
   assert.deepEqual(BUNDLED_EXERCISES.map((item)=>item.name),[
     'Dumbbell Curl','Pec Fly','Rear Delt Fly','Converging Shoulder Press',
-    'Diverging Lat Pulldown','Converging Chest Press','Seated Row','Seated Dip'
+    'Diverging Lat Pulldown','Converging Chest Press','Seated Row','Seated Dip','Precor Triceps Extension'
   ]);
 });

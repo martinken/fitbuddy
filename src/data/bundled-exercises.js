@@ -40,5 +40,10 @@ export const BUNDLED_EXERCISES = Object.freeze([
     key:'img-6258-seated-dip-v1', imageKey:'seated-dip', name:'Seated Dip',
     description:'Adjust the seat and handles so you can begin with bent elbows and relaxed shoulders. Keep your torso against the pad and press the handles down using your triceps. Return with control without shrugging.',
     trackingMode:'reps', defaultSets:threeSets()
+  },
+  {
+    key:'precor-triceps-extension-v1', imageKey:'precor-triceps-extension', name:'Precor Triceps Extension',
+    description:'Adjust the seat so your upper arms rest on the angled pad and your elbows align with the machine pivot. Grip the handles, keep your upper arms supported, and extend your elbows smoothly. Return under control without lifting your arms from the pad.',
+    trackingMode:'reps', defaultSets:threeSets()
   }
 ]);

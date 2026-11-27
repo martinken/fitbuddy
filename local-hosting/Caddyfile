@@ -1,0 +1,96 @@
+# One Caddy process serves the production builds on the existing PWA origins.
+# Keeping the ports unchanged allows already-installed PWAs to update normally.
+{
+	auto_https disable_redirects
+	persist_config off
+	skip_install_trust
+	storage file_system C:/Users/168km/Documents/web/fitbuddy/local-hosting/data
+}
+
+(pwa_update_headers) {
+	@pwaUpdateFiles path /sw.js /manifest.webmanifest /version.json /dev-sw.js
+	header @pwaUpdateFiles {
+		Cache-Control "no-store, max-age=0"
+		Pragma "no-cache"
+	}
+}
+
+https://172.26.112.11 https://kens25pc https://localhost {
+	bind 0.0.0.0
+	tls C:/Users/168km/Documents/web/fitbuddy/certs/fitbuddy-cert.pem C:/Users/168km/Documents/web/fitbuddy/certs/fitbuddy-key.pem
+	root * C:/Users/168km/Documents/web/fitbuddy/local-hosting/site
+	header Cache-Control "no-cache"
+	file_server
+}
+
+https://:5193 https://:5194 {
+	bind 0.0.0.0
+	tls C:/Users/168km/Documents/web/fitbuddy/certs/fitbuddy-cert.pem C:/Users/168km/Documents/web/fitbuddy/certs/fitbuddy-key.pem
+	root * C:/Users/168km/Documents/web/fitbuddy/dist
+	log {
+		output file C:/Users/168km/Documents/web/fitbuddy/local-hosting/logs/fitbuddy-access.log {
+			roll_size 10mb
+			roll_keep 5
+			roll_keep_for 168h
+		}
+		format json
+	}
+
+	import pwa_update_headers
+	try_files {path} /index.html
+	file_server
+}
+
+https://:5183 https://:5184 {
+	bind 0.0.0.0
+	tls C:/Users/168km/Documents/web/fitprof/certs/fitprof-cert.pem C:/Users/168km/Documents/web/fitprof/certs/fitprof-key.pem
+	root * C:/Users/168km/Documents/web/fitprof/dist
+	log {
+		output file C:/Users/168km/Documents/web/fitbuddy/local-hosting/logs/fitprof-access.log {
+			roll_size 10mb
+			roll_keep 5
+			roll_keep_for 168h
+		}
+		format json
+	}
+
+	import pwa_update_headers
+	try_files {path} /index.html
+	file_server
+}
+
+https://:5203 https://:5204 {
+	bind 0.0.0.0
+	tls C:/Users/168km/Documents/web/fitbuddy/local-hosting/certs/khord-lan-cert.pem C:/Users/168km/Documents/web/fitbuddy/local-hosting/certs/khord-lan-key.pem
+	root * C:/Users/168km/Documents/web/khord/dist
+	log {
+		output file C:/Users/168km/Documents/web/fitbuddy/local-hosting/logs/khord-access.log {
+			roll_size 10mb
+			roll_keep 5
+			roll_keep_for 168h
+		}
+		format json
+	}
+
+	import pwa_update_headers
+	try_files {path} /index.html
+	file_server
+}
+
+https://:5213 https://:5214 {
+	bind 0.0.0.0
+	tls C:/Users/168km/Documents/web/fitbuddy/local-hosting/certs/khord-lan-cert.pem C:/Users/168km/Documents/web/fitbuddy/local-hosting/certs/khord-lan-key.pem
+	root * C:/Users/168km/Documents/web/akshun/dist
+	log {
+		output file C:/Users/168km/Documents/web/fitbuddy/local-hosting/logs/akshun-access.log {
+			roll_size 10mb
+			roll_keep 5
+			roll_keep_for 168h
+		}
+		format json
+	}
+
+	import pwa_update_headers
+	try_files {path} /index.html
+	file_server
+}

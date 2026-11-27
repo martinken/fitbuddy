@@ -28,7 +28,12 @@
   const activeWorkout = writable(null);
   const dataRevision = writable(0);
   const toast = createToastStore();
-  const pwaService = createPwaService({ registerSW });
+  const pwaService = createPwaService({
+    registerSW,
+    appName: 'FitBuddy',
+    appVersion: import.meta.env.APP_VERSION,
+    appBuildId: import.meta.env.APP_BUILD_ID
+  });
   let initialized = false;
   let fatalError = '';
   let settingsOpen = false;
@@ -67,14 +72,17 @@
       toast.show('Finish or discard the active workout before updating.', 'error');
       return;
     }
-    await pwaService.applyUpdate();
+    const applied = await pwaService.applyUpdate();
+    if (!applied) toast.show('FitBuddy could not activate the update. Open Update diagnostics for details.', 'error');
   }
 
   async function checkForUpdates() {
     const result=await pwaService.checkForUpdate({ force:true });
-    if (result === 'current') toast.show('FitBuddy is up to date.');
+    if (result === 'ready') toast.show('A FitBuddy update is ready to install.');
+    else if (result === 'current') toast.show('FitBuddy is up to date.');
     else if (result === 'offline') toast.show('Connect to the internet to check for updates.', 'error');
-    else if (result === 'error' || result === 'unavailable') toast.show('Unable to check for updates right now.', 'error');
+    else if (result === 'skipped') toast.show('FitBuddy checked recently.');
+    else if (result === 'error' || result === 'unavailable') toast.show('Unable to check for updates. Open Update diagnostics for details.', 'error');
   }
 
   async function installApp() {

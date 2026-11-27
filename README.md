@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+The shared PWA update package is included in `vendor/`, so installing FitBuddy does not require a sibling FitProf checkout.
+
 The HTTPS development server uses port `5193`; production preview uses `5194`. Both bind to the local network for phone testing. If `certs/fitbuddy-cert.pem` and `certs/fitbuddy-key.pem` exist, Vite uses them. Otherwise it falls back to a basic self-signed development certificate.
 
 For trusted iPhone testing, create a local mkcert certificate covering `localhost`, loopback, the computer hostname, and LAN IP, then trust the mkcert CA on the phone. Open the LAN HTTPS address printed by Vite in Safari and use Share → Add to Home Screen.
@@ -43,6 +45,14 @@ FitBuddy data is device-local. Export backups regularly from Settings before cle
 
 Import is a complete restore of exported content. FitBuddy validates the file before replacing existing exercises, routines, and completed history. Restore is unavailable while a workout is active; finish or discard it first.
 
+## Exporting workouts to Strava
+
+Open a completed workout in **History**, scroll to **Export to Strava**, and choose **Export to Strava (.fit)**. Upload the downloaded file at [Strava's file uploader](https://www.strava.com/upload/select). Each file contains one Weight Training activity with its recorded date, total elapsed time including rests, and completed sets with reps, weights, or timed-exercise durations. Skipped exercises and unchecked sets are excluded.
+
+FitBuddy maps exercise names to Garmin FIT exercise categories and subtypes. Exercises without a specific mapping use a broader or unknown category; the export panel lists those names. **Copy workout description** preserves the routine name, original exercise names, sets, and comment for pasting into Strava. If clipboard access is unavailable, the app selects the description for manual copying. Set the activity title on Strava after uploading.
+
+Exports work offline and require no Strava account connection. Weight is stored in kilograms at FIT's 1/16 kg precision, with your preferred display unit included. The original workout start and finish are included in timestamp-only records as well as the summary messages. These records address uploads that Strava dated at import time despite the original summary timestamps. A user-confirmed re-import of a September 14 workout on October 26, 2026 retained the correct original date after adding the boundary records. FitBuddy does not invent individual set timestamps, rep-set durations, calories, heart rate, or GPS data. Exporting does not change workout history or backups. The file structure, dates, and checksums are covered by automated tests. Exercise details from uploaded files are visible in Strava's mobile app; its desktop view may show only the activity summary and pasted description.
+
 ## Importing exercise packs
 
 Exercise packs merge new exercises into the library without changing routines, settings, or workout history. FitBuddy validates all exercise names, descriptions, tracking modes, set defaults, and optional PNG icons before importing. For a matching exercise name, FitBuddy preserves the existing exercise ID, user-adjusted workout defaults, and performance data while refreshing its image. Reimporting an updated pack is therefore safe.
@@ -53,7 +63,7 @@ To install the included common gym pack:
 
 1. Open **Settings**.
 2. Under **Your data**, choose **Import exercises**.
-3. Choose **Add or refresh 55 common exercises**.
+3. Choose **Add or refresh 56 common exercises**.
 
 To merge a downloaded or custom pack, use **Settings → Import exercises**, select its `.json` file, review the exercise count, and choose **Add exercises**. The included portable file is `public/exercise-packs/common-gym-exercises.json`.
 

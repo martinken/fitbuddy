@@ -5,6 +5,7 @@ import divergingLatPulldownImageUrl from '../assets/diverging-lat-pulldown.png';
 import convergingChestPressImageUrl from '../assets/converging-chest-press.png';
 import seatedRowImageUrl from '../assets/seated-row.png';
 import seatedDipImageUrl from '../assets/seated-dip.png';
+import precorTricepsExtensionImageUrl from '../assets/precor-triceps-extension.png';
 import { normalizeName } from '../domain/names.js';
 import { BUNDLED_EXERCISES } from './bundled-exercises.js';
 import { migrateRenamedExercises } from './migrations.js';
@@ -16,7 +17,8 @@ const imageUrls = Object.freeze({
   'diverging-lat-pulldown':divergingLatPulldownImageUrl,
   'converging-chest-press':convergingChestPressImageUrl,
   'seated-row':seatedRowImageUrl,
-  'seated-dip':seatedDipImageUrl
+  'seated-dip':seatedDipImageUrl,
+  'precor-triceps-extension':precorTricepsExtensionImageUrl
 });
 
 async function imageToDataUrl(url) {
